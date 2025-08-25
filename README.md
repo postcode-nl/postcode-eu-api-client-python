@@ -103,6 +103,10 @@ except AuthenticationException as e:
 - Python 3.10+
 - A postcode.eu account. Register your account at account.postcode.eu. You can test our service for free.
 
+## Examples
+
+This repository includes examples for each API method. See [[examples/README.md]] for usage.
+
 ## License
 
 The code is available under the Simplified BSD License, see the included LICENSE file.

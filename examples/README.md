@@ -9,8 +9,6 @@ This is a Gradio-based user interface for trying out the Postcode.eu API client.
 From the parent directory, install the example dependencies using [`uv`](https://github.com/astral-sh/uv):
 
 ```bash
-uv pip install -e .[examples]
-# or
 uv sync --extra examples
 ```
 
