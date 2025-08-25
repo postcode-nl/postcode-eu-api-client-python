@@ -105,7 +105,7 @@ except AuthenticationException as e:
 
 ## Examples
 
-This repository includes examples for each API method. See [[examples/README.md]] for usage.
+This repository includes examples for each API method. See [examples/README.md](examples/README.md) for usage.
 
 ## License
 
