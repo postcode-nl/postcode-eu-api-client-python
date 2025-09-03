@@ -1,6 +1,6 @@
 [project]
 name = "postcode-eu-api-client"
-version = "0.1.0"
+version = "1.0.0"
 description = "Python client for the Postcode.eu API"
 license = "BSD-2-Clause"
 readme = "README.md"
