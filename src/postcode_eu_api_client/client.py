@@ -229,7 +229,7 @@ class Client:
         """
         url_parts = [
             'international/v1/validate',
-            quote(country, safe='')
+            quote(country.lower(), safe='')
         ]
 
         variables = {

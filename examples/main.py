@@ -46,7 +46,7 @@ def get_session_id():
 
 
 # Get supported countries for dropdown choices
-country_choices = [(country['name'], country['iso3'].lower()) for country in get_supported_countries()]
+country_choices = [(country['name'], country['iso3']) for country in get_supported_countries()]
 initial_context = country_choices[0][1]
 
 with gr.Blocks() as demo:
@@ -85,9 +85,9 @@ with gr.Blocks() as demo:
                 gr.Examples(
                     example_labels=["Correct typo's", 'Ambiguous matches', 'Valid address'],
                     examples=[
-                        ['bel', '2000', 'antwerpn', 'leystraat', '11', '', ''],
-                        ['nld', '', 'Winsum', 'Postbus', '1', '', ''],
-                        ['nor', '0150', 'Oslo', '', '', '', 'Kirsten Flagstads plass 1'],
+                        ['BEL', '2000', 'antwerpn', 'leystraat', '11', '', ''],
+                        ['NLD', '', 'Winsum', 'Postbus', '1', '', ''],
+                        ['NOR', '0150', 'Oslo', '', '', '', 'Kirsten Flagstads plass 1'],
                     ],
                     inputs=validate_inputs,
                 )
