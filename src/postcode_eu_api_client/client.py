@@ -3,7 +3,7 @@
 import re
 import sys
 import importlib.metadata
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote
 
 try:
@@ -25,12 +25,23 @@ from .exceptions import (
     UnexpectedException,
 )
 
+from .types import (
+    DutchAddressResult,
+    AutocompleteResult,
+    AutocompleteAddressResult,
+    SupportedCountry,
+    DutchAddressDistanceResult,
+    DutchPostcodeRange,
+    ValidationResult,
+    ClientAccount,
+    AccountInfo,
+)
 
 class Client:
-    SESSION_HEADER_KEY = 'X-Autocomplete-Session'
-    SESSION_HEADER_VALUE_VALIDATION = r'^[a-z\d\-_.]{8,64}$'
+    SESSION_HEADER_KEY: str = 'X-Autocomplete-Session'
+    SESSION_HEADER_VALUE_VALIDATION: str = r'^[a-z\d\-_.]{8,64}$'
 
-    _SERVER_URL = 'https://api.postcode.eu/'
+    _SERVER_URL: str = 'https://api.postcode.eu/'
 
     def __init__(self, key: str, secret: str, platform: str):
         """
@@ -41,13 +52,13 @@ class Client:
             secret: The Postcode.eu API secret, provided when registering an account.
             platform: A platform identifier, short description of the platform using the API client.
         """
-        self._key = key
-        self._secret = secret
-        self._platform = platform
+        self._key: str = key
+        self._secret: str = secret
+        self._platform: str = platform
         self._most_recent_response_headers: dict[str, list[str]] = {}
 
         # Create a persistent session for connection reuse
-        self._session = requests.Session()
+        self._session: requests.Session = requests.Session()
         self._session.auth = (self._key, self._secret)
         self._session.headers.update({
             'User-Agent': self._get_user_agent()
@@ -60,7 +71,7 @@ class Client:
         session: str,
         language: str | None = None,
         building_list_mode: str | None = None
-    ) -> dict[str, Any]:
+    ) -> AutocompleteResult:
         """
         Autocomplete international addresses.
 
@@ -80,7 +91,7 @@ class Client:
 
         return self._api_get(path, session)
 
-    def international_get_details(self, context: str, session: str) -> dict[str, Any]:
+    def international_get_details(self, context: str, session: str) -> AutocompleteAddressResult:
         """
         Get address information based on the provided autocomplete context.
 
@@ -91,21 +102,20 @@ class Client:
 
         return self._api_get(path, session)
 
-    def international_get_supported_countries(self) -> list[dict[str, str]]:
+    def international_get_supported_countries(self) -> list[SupportedCountry]:
         """
         Fetches list of supported countries. Recommended to cache the result.
 
         https://developer.postcode.eu/documentation/international/v1/Autocomplete/getSupportedCountries
         """
-        response = self._api_get('international/v1/supported-countries', None)
-        return cast(list[dict[str, str]], response)
+        return self._api_get('international/v1/supported-countries', None)
 
     def dutch_address_by_postcode(
         self,
         postcode: str,
         house_number: int,
         house_number_addition: str | None = None
-    ) -> dict[str, Any]:
+    ) -> DutchAddressResult:
         """
         Get an address based on its unique combination of postcode, house number and house number addition.
 
@@ -128,7 +138,7 @@ class Client:
 
         return self._api_get('/'.join(url_parts), None)
 
-    def dutch_address_rd(self, rd_x: float, rd_y: float) -> dict[str, Any]:
+    def dutch_address_rd(self, rd_x: float, rd_y: float) -> DutchAddressDistanceResult:
         """
         Get the closest Dutch address based on Dutch Rijksdriehoeksmeting coordinates.
 
@@ -142,7 +152,7 @@ class Client:
 
         return self._api_get('/'.join(url_parts), None)
 
-    def dutch_address_lat_lon(self, latitude: float, longitude: float) -> dict[str, Any]:
+    def dutch_address_lat_lon(self, latitude: float, longitude: float) -> DutchAddressDistanceResult:
         """
         Get the closest Dutch address based on latitude and longitude.
 
@@ -156,7 +166,7 @@ class Client:
 
         return self._api_get('/'.join(url_parts), None)
 
-    def dutch_address_bag_number_designation(self, bag_number_designation_id: str) -> dict[str, Any]:
+    def dutch_address_bag_number_designation(self, bag_number_designation_id: str) -> DutchAddressResult:
         """
         Get the unique Dutch address connected to a BAG Number Designation ID ("Nummeraanduiding ID").
 
@@ -169,7 +179,7 @@ class Client:
 
         return self._api_get('/'.join(url_parts), None)
 
-    def dutch_address_bag_addressable_object(self, bag_addressable_object_id: str) -> dict[str, Any]:
+    def dutch_address_bag_addressable_object(self, bag_addressable_object_id: str) -> list[DutchAddressResult]:
         """
         Get the Dutch address(es) connected to a BAG Addressable Object ID.
 
@@ -182,7 +192,7 @@ class Client:
 
         return self._api_get('/'.join(url_parts), None)
 
-    def dutch_address_postcode_ranges(self, postcode: str) -> dict[str, Any]:
+    def dutch_address_postcode_ranges(self, postcode: str) -> list[DutchPostcodeRange]:
         """
         Get all streets and house number ranges for the provided postcode.
 
@@ -211,7 +221,7 @@ class Client:
         building: str | None = None,
         region: str | None = None,
         street_and_building: str | None = None
-    ) -> dict[str, Any]:
+    ) -> ValidationResult:
         """
         Validate a full address, correcting and completing all parts of the address.
 
@@ -231,7 +241,7 @@ class Client:
             'streetAndBuilding': street_and_building,
         }
 
-        parameters = []
+        parameters: list[str] = []
         for key, value in variables.items():
             if value is not None:
                 parameters.append(f'{key}={quote(value, safe="")}')
@@ -242,7 +252,7 @@ class Client:
 
         return self._api_get(path, None)
 
-    def get_country(self, country: str) -> dict[str, Any]:
+    def get_country(self, country: str) -> SupportedCountry:
         """
         Get country information.
 
@@ -273,7 +283,7 @@ class Client:
         invoice_address_country_iso: str,
         invoice_contact_name: str | None = None,
         is_test: bool = False
-    ) -> dict[str, Any]:
+    ) -> ClientAccount:
         """
         Create an account for your client. The new account will be linked to your reseller account.
 
@@ -308,7 +318,7 @@ class Client:
 
         return self._api_post('reseller/v1/client', post_data)
 
-    def account_info(self) -> dict[str, Any]:
+    def account_info(self) -> AccountInfo:
         """
         Retrieve basic account information for the currently authenticated account.
 
@@ -337,19 +347,19 @@ class Client:
         if not re.match(self.SESSION_HEADER_VALUE_VALIDATION, session, re.IGNORECASE):
             raise InvalidSessionValueException(
                 f'Session value `{session}` does not conform to `{self.SESSION_HEADER_VALUE_VALIDATION}`, '
-                'please refer to the API documentation for further information.'
+                + 'please refer to the API documentation for further information.'
             )
 
-    def _api_get(self, path: str, session: str | None) -> dict[str, Any]:
+    def _api_get(self, path: str, session: str | None) -> Any:
         """Perform a GET call to the API."""
         url = self._SERVER_URL + path
-        headers = {}
+        headers: dict[str, str] = {}
         if session is not None:
             headers[self.SESSION_HEADER_KEY] = session
 
         return self._request('GET', url, headers=headers)
 
-    def _api_post(self, path: str, post_data: dict[str, Any]) -> dict[str, Any]:
+    def _api_post(self, path: str, post_data: dict[str, Any]) -> Any:
         """Perform a POST call to the API."""
         url = self._SERVER_URL + path
         return self._request('POST', url, data=post_data)
