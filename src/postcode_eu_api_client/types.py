@@ -107,7 +107,7 @@ class ValidationMatchAddress(TypedDict):
 class ValidationMatch(TypedDict):
     status: ValidationMatchStatus
     language: str
-    address: ValidationMatchStatus
+    address: ValidationMatchAddress
     mailLines: list[str]
     location: AddressLocation | None
     isPoBox: bool

@@ -18,7 +18,7 @@ Repository = "https://github.com/postcode-nl/postcode-eu-api-client-python"
 Issues = "https://github.com/postcode-nl/postcode-eu-api-client-python/issues"
 
 [build-system]
-requires = ["uv_build>=0.8.11,<0.9.0"]
+requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
