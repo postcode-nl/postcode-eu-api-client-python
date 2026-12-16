@@ -1978,7 +1978,7 @@ examples = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "requests", specifier = ">=2.0,<3.0" }]
+requires-dist = [{ name = "requests", specifier = ">=2.27,<3.0" }]
 
 [package.metadata.requires-dev]
 dev = [
