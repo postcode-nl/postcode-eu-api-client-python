@@ -1,0 +1,26 @@
+{
+  "newContext": null,
+  "matches": [
+    {
+      "value": "Haarlem, Julianastraat 30 ",
+      "label": "Haarlem, Julianastraat 30",
+      "description": "",
+      "precision": "Address",
+      "context": "nld2FVB8THcXlc2ABbPI4OBX1bPRaO0XLgB0aEUmElwPCF143Q9LcOf8cdxttzuRlTFJ7NXFsyKhG6t9QejL4p3NAQtzJl6AyPf4rkX8Ko3OXqWWRBdDDRsNablQFQ7Om",
+      "highlights": [
+        [
+          0,
+          7
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          23,
+          25
+        ]
+      ]
+    }
+  ]
+}

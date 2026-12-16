@@ -35,6 +35,8 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=1.17",
+    "pytest>=9",
+    "responses>=0.25",
     "ruff>=0.17",
     "types-requests>=2.32",
 ]
@@ -45,3 +47,7 @@ examples = [
 
 [tool.ruff]
 line-length = 120
+
+[tool.pytest]
+testpaths = ["tests"]
+strict = true

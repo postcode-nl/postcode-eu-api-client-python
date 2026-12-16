@@ -1,0 +1,16 @@
+[
+  {
+    "street": "Julianastraat",
+    "streetNen": "Julianastraat",
+    "startHouseNumber": "2",
+    "endHouseNumber": "30",
+    "houseNumberType": "even",
+    "city": "Haarlem",
+    "cityShort": "Haarlem",
+    "cityId": "2907",
+    "municipality": "Haarlem",
+    "municipalityShort": "Haarlem",
+    "municipalityId": "0392",
+    "province": "Noord-Holland"
+  }
+]

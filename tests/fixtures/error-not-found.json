@@ -1,0 +1,4 @@
+{
+  "status": 404,
+  "body": "{\"exception\":\"Combination does not exist.\",\"exceptionId\":\"PostcodeNl_Service_PostcodeAddress_AddressNotFoundException\"}"
+}

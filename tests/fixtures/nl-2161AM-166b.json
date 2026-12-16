@@ -1,0 +1,29 @@
+{
+  "street": "Stationsweg",
+  "streetNen": "Stationsweg",
+  "houseNumber": 166,
+  "houseNumberAddition": null,
+  "postcode": "2161AM",
+  "city": "Lisse",
+  "cityShort": "Lisse",
+  "cityId": "1466",
+  "municipality": "Lisse",
+  "municipalityShort": "Lisse",
+  "municipalityId": "0553",
+  "province": "Zuid-Holland",
+  "rdX": 97425,
+  "rdY": 475861,
+  "latitude": 52.26775798,
+  "longitude": 4.54374536,
+  "bagNumberDesignationId": "0553200000008182",
+  "bagAddressableObjectId": "0553010000001960",
+  "addressType": "building",
+  "purposes": [
+    "residency"
+  ],
+  "surfaceArea": 105,
+  "houseNumberAdditions": [
+    "",
+    "A"
+  ]
+}

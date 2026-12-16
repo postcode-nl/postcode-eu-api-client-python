@@ -1,0 +1,98 @@
+{
+  "country": {
+    "name": "Belgium",
+    "iso3Code": "BEL",
+    "iso2Code": "BE"
+  },
+  "matches": [
+    {
+      "status": {
+        "grade": "B",
+        "validationLevel": "Building",
+        "isAmbiguous": false
+      },
+      "language": "nl-BE",
+      "address": {
+        "country": "Belgium",
+        "locality": "Antwerpen",
+        "street": "Leysstraat",
+        "postcode": "2000",
+        "building": "11",
+        "buildingNumber": 11,
+        "buildingNumberAddition": null,
+        "region": null
+      },
+      "mailLines": [
+        "Leysstraat 11",
+        "2000 Antwerpen"
+      ],
+      "streetLines": [
+        "Leysstraat 11"
+      ],
+      "location": {
+        "latitude": 51.218497,
+        "longitude": 4.413536,
+        "precision": "Address"
+      },
+      "isPoBox": false,
+      "country": {
+        "name": "Belgium",
+        "iso3Code": "BEL",
+        "iso2Code": "BE"
+      },
+      "details": {
+        "belRegion": {
+          "nisCode": 2000,
+          "primaryName": "Vlaanderen",
+          "nlName": "Vlaanderen",
+          "frName": "Flandre",
+          "deName": "Flandern"
+        },
+        "belProvince": {
+          "nisCode": 10000,
+          "primaryName": "Antwerpen",
+          "nlName": "Antwerpen",
+          "frName": "Anvers",
+          "deName": "Antwerpen"
+        },
+        "belDistrict": {
+          "nisCode": 11000,
+          "primaryName": "Antwerpen",
+          "nlName": "Antwerpen",
+          "frName": "Anvers",
+          "deName": "Antwerpen"
+        },
+        "belMunicipality": {
+          "nisCode": 11002,
+          "primaryName": "Antwerpen",
+          "nlName": "Antwerpen",
+          "frName": "Anvers",
+          "deName": "Antwerpen",
+          "officialLanguages": [
+            "nl-BE"
+          ],
+          "facilityLanguages": []
+        },
+        "belMunicipalSection": {
+          "primaryName": "Antwerpen",
+          "nlName": "Antwerpen",
+          "frName": null,
+          "deName": null
+        },
+        "belStreet": {
+          "primaryName": "Leysstraat",
+          "nlName": "Leysstraat",
+          "frName": null,
+          "deName": null
+        },
+        "belBuilding": {
+          "number": 11,
+          "bisNumber": null,
+          "boxNumber": null,
+          "validated": true,
+          "language": "nl-BE"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "The Netherlands",
+    "iso3": "NLD",
+    "iso2": "NL"
+  },
+  {
+    "name": "Belgium",
+    "iso3": "BEL",
+    "iso2": "BE"
+  },
+  {
+    "name": "Germany",
+    "iso3": "DEU",
+    "iso2": "DE"
+  },
+  {
+    "name": "Luxembourg",
+    "iso3": "LUX",
+    "iso2": "LU"
+  },
+  {
+    "name": "Austria",
+    "iso3": "AUT",
+    "iso2": "AT"
+  },
+  {
+    "name": "Switzerland",
+    "iso3": "CHE",
+    "iso2": "CH"
+  },
+  {
+    "name": "France",
+    "iso3": "FRA",
+    "iso2": "FR"
+  },
+  {
+    "name": "United Kingdom",
+    "iso3": "GBR",
+    "iso2": "GB"
+  },
+  {
+    "name": "Spain",
+    "iso3": "ESP",
+    "iso2": "ES"
+  },
+  {
+    "name": "Denmark",
+    "iso3": "DNK",
+    "iso2": "DK"
+  },
+  {
+    "name": "Norway",
+    "iso3": "NOR",
+    "iso2": "NO"
+  },
+  {
+    "name": "Finland",
+    "iso3": "FIN",
+    "iso2": "FI"
+  },
+  {
+    "name": "Sweden",
+    "iso3": "SWE",
+    "iso2": "SE"
+  },
+  {
+    "name": "Italy",
+    "iso3": "ITA",
+    "iso2": "IT"
+  }
+]

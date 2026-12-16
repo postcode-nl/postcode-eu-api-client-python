@@ -1,0 +1,72 @@
+{
+  "language": "nl-NL",
+  "address": {
+    "country": "The Netherlands",
+    "locality": "Haarlem",
+    "street": "Julianastraat",
+    "postcode": "2012ES",
+    "building": "30",
+    "buildingNumber": 30,
+    "buildingNumberAddition": null
+  },
+  "mailLines": [
+    "Julianastraat 30",
+    "2012 ES  Haarlem"
+  ],
+  "streetLines": [
+    "Julianastraat 30"
+  ],
+  "location": {
+    "latitude": 52.37487801,
+    "longitude": 4.62714526,
+    "precision": "Address"
+  },
+  "isPoBox": false,
+  "country": {
+    "name": "The Netherlands",
+    "iso3Code": "NLD",
+    "iso2Code": "NL"
+  },
+  "details": {
+    "nldBuilding": {
+      "number": 30,
+      "addition": null,
+      "allAdditions": [
+        null
+      ],
+      "validated": true
+    },
+    "nldBagInformation": {
+      "bagNumberDesignationId": "0392200000029398",
+      "bagAddressableObjectId": "0392010000029398",
+      "addressType": "building",
+      "purposes": [
+        "office"
+      ],
+      "surfaceArea": 643
+    },
+    "nldProvince": {
+      "name": "Noord-Holland"
+    },
+    "nldMunicipality": {
+      "id": "0392",
+      "name": "Haarlem",
+      "nameShort": "Haarlem"
+    },
+    "nldCity": {
+      "id": "2907",
+      "name": "Haarlem",
+      "nameShort": "Haarlem"
+    },
+    "nldStreet": {
+      "name": "Julianastraat",
+      "nameNen": "Julianastraat",
+      "isPoBox": false
+    },
+    "nldPostcode": {
+      "postcode": "2012ES",
+      "neighbourhoodCode": "2012",
+      "letterCombination": "ES"
+    }
+  }
+}
