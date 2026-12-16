@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, to catch new dependency releases that break the package (users don't install from uv.lock).
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --frozen ruff check
+      - run: uv run --frozen mypy src tests
+
+  test:
+    name: test (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.15']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv run --frozen pytest
+
+  # Test the built wheel the way users get it: installed without uv.lock. "highest" is what users resolve today;
+  # "lowest-direct" checks that the minimum versions in pyproject.toml still work.
+  package:
+    name: package (${{ matrix.resolution }} dependencies, Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - resolution: highest
+            python: '3.15'
+          - resolution: lowest-direct
+            python: '3.10'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv build
+      - name: Install wheel in a fresh environment
+        run: |
+          uv venv /tmp/venv
+          export VIRTUAL_ENV=/tmp/venv
+          uv pip install --resolution ${{ matrix.resolution }} -r pyproject.toml
+          uv pip install --no-deps dist/*.whl
+          # Keep the resolved requests: the newest responses needs a newer one than our minimum.
+          uv pip install pytest responses "requests==$(uv pip show requests | sed -n 's/^Version: //p')"
+          uv pip list
+      # The src layout keeps the checkout off the import path, so the tests run against the installed wheel.
+      - run: /tmp/venv/bin/python -m pytest
