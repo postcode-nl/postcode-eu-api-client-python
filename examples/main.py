@@ -1,11 +1,13 @@
-import os
 import json
-import time
+import os
 import secrets
+import time
+from pathlib import Path
+
 import gradio as gr
 from dotenv import load_dotenv
-from pathlib import Path
-from postcode_eu_api_client import Client
+
+from postcode_eu_api_client import Client, PostcodeEuException
 
 load_dotenv()
 api_key = os.getenv('POSTCODE_EU_API_KEY')
@@ -36,7 +38,7 @@ def get_supported_countries():
             json.dump(cache_data, f)
 
         return response
-    except Exception as e:
+    except (PostcodeEuException, OSError) as e:
         print(f"Failed to fetch countries from API: {e}")
         return []
 

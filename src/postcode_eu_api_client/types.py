@@ -1,4 +1,5 @@
-from typing import TypedDict, Literal, Any, TypeAlias
+from typing import Any, Literal, TypeAlias, TypedDict
+
 
 class DutchAddressResult(TypedDict):
     street: str

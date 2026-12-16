@@ -24,9 +24,13 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=1.17",
+    "ruff>=0.17",
     "types-requests>=2.32",
 ]
 examples = [
     "gradio>=5.0",
     "python-dotenv>=1.0",
 ]
+
+[tool.ruff]
+line-length = 120

@@ -1,8 +1,8 @@
 """Postcode.eu API client for Python."""
 
+import importlib.metadata
 import re
 import sys
-import importlib.metadata
 from typing import Any
 from urllib.parse import quote
 
@@ -24,18 +24,18 @@ from .exceptions import (
     TooManyRequestsException,
     UnexpectedException,
 )
-
 from .types import (
-    DutchAddressResult,
-    AutocompleteResult,
-    AutocompleteAddressResult,
-    SupportedCountry,
-    DutchAddressDistanceResult,
-    DutchPostcodeRange,
-    ValidationResult,
-    ClientAccount,
     AccountInfo,
+    AutocompleteAddressResult,
+    AutocompleteResult,
+    ClientAccount,
+    DutchAddressDistanceResult,
+    DutchAddressResult,
+    DutchPostcodeRange,
+    SupportedCountry,
+    ValidationResult,
 )
+
 
 class Client:
     SESSION_HEADER_KEY: str = 'X-Autocomplete-Session'
@@ -378,7 +378,7 @@ class Client:
             else:
                 response = self._session.get(url, headers=headers or {}, timeout=(2, 5))
         except requests.exceptions.RequestException as e:
-            raise CurlException(f'Connection error: {str(e)}')
+            raise CurlException(f'Connection error: {e!s}')
 
         # Store response headers
         self._most_recent_response_headers = {}

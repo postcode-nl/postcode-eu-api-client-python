@@ -10,7 +10,6 @@ except importlib.metadata.PackageNotFoundError:
 
 from .client import Client
 from .exceptions import (
-    PostcodeEuException,
     AuthenticationException,
     BadRequestException,
     CurlException,
@@ -20,16 +19,16 @@ from .exceptions import (
     InvalidPostcodeException,
     InvalidSessionValueException,
     NotFoundException,
+    PostcodeEuException,
     ServerUnavailableException,
     TooManyRequestsException,
     UnexpectedException,
 )
 
 __all__ = [
-    'Client',
-    'PostcodeEuException',
     'AuthenticationException',
     'BadRequestException',
+    'Client',
     'CurlException',
     'CurlNotLoadedException',
     'ForbiddenException',
@@ -37,6 +36,7 @@ __all__ = [
     'InvalidPostcodeException',
     'InvalidSessionValueException',
     'NotFoundException',
+    'PostcodeEuException',
     'ServerUnavailableException',
     'TooManyRequestsException',
     'UnexpectedException',
