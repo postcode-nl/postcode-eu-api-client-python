@@ -68,3 +68,19 @@ jobs:
           uv pip list
       # The src layout keeps the checkout off the import path, so the tests run against the installed wheel.
       - run: /tmp/venv/bin/python -m pytest
+
+  # The single check that the ruleset on main requires, so matrix changes (e.g. new Python versions) never need a
+  # ruleset update. It only reads the results of the other jobs. always() is essential: without it, this job would
+  # be skipped when another job fails, and GitHub counts a skipped required check as passed.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [lint, test, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail if any job did not succeed
+        if: >-
+          contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+          || contains(needs.*.result, 'skipped')
+        run: exit 1
