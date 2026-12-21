@@ -99,6 +99,7 @@ def test_site_urls_are_posted_as_list(
 ):
     api.post(CLIENT_ACCOUNT_URL, json={})
 
-    client.create_client_account(**(CLIENT_ACCOUNT | {'site_urls': site_urls}))
+    account: dict[str, Any] = {**CLIENT_ACCOUNT, 'site_urls': site_urls}
+    client.create_client_account(**account)
 
     assert posted_data(api)['siteUrls'] == expected
