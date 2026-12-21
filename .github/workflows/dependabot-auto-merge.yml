@@ -4,9 +4,10 @@ name: Dependabot auto-merge
 # ruleset on main). Major updates are left for a manual look. Dependabot only changes uv.lock and workflows, which
 # users don't get, so no release is needed afterwards.
 #
-# pull_request_target, because workflows triggered by Dependabot on pull_request only get a read-only token. This
-# workflow never checks out or runs code from the PR.
-on: pull_request_target  # zizmor: ignore[dangerous-triggers] PR code is never checked out or run
+# pull_request, not pull_request_target: GitHub blocks the latter in public repositories by default. Dependabot's
+# pull_request runs get a read-only token by default, but the permissions below raise it. Pull requests from forks
+# always get a read-only token, and this workflow never checks out or runs code from the PR.
+on: pull_request
 
 permissions:
   contents: write
