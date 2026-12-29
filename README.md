@@ -47,7 +47,7 @@ validation = client.validate(
 - `international_get_details()` - Get address details
 - `international_get_supported_countries()` - List supported countries
 
-### Dutch Address Addresses
+### Dutch Addresses
 - `dutch_address_by_postcode()` - Lookup by postcode and house number
 - `dutch_address_rd()` - Lookup by RD (Rijksdriehoeksmeting) coordinates
 - `dutch_address_lat_lon()` - Lookup by latitude and longitude
@@ -105,7 +105,7 @@ except AuthenticationException as e:
 
 ## Examples
 
-This repository includes examples for each API method. See [examples/README.md](examples/README.md) for usage.
+This repository includes examples for each API method. See [examples/README.md](https://github.com/postcode-nl/postcode-eu-api-client-python/blob/main/examples/README.md) for usage.
 
 ## License
 
